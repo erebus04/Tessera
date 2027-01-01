@@ -1,0 +1,40 @@
+# What the bench shows (docs/PREVIEW.md of the plugins repository): a house in winter with every sensor, a tank that is
+# nearly empty, a tile with the two tank sensors alone, one whose sensor says nothing, and one nobody set up yet.
+tiles:
+  - tile: scheme
+    name: Heating
+    options: &all { store_top: sensor.store_top, store_bottom: sensor.store_bottom, supply: sensor.supply, back: sensor.back, power: sensor.power, floor_supply: sensor.floor_supply, floor_back: sensor.floor_back, radiator_supply: sensor.radiators, outside: sensor.outside }
+    sizes: [1x1, 2x1, 1x2, 2x2, 3x2, 4x3, full]
+  - tile: scheme
+    name: Nearly empty
+    options: { store_top: sensor.cool_top, store_bottom: sensor.cool_bottom, supply: sensor.cool_supply, back: sensor.cool_back, power: sensor.idle, floor_supply: sensor.floor_supply, floor_back: sensor.floor_back, outside: sensor.frost }
+    sizes: [1x1, 2x2, 3x2]
+  - tile: scheme
+    name: Tank only
+    options: { store_top: sensor.store_top, store_bottom: sensor.store_bottom }
+    sizes: [2x1, 2x2, 3x2]
+  - tile: scheme
+    name: Sensor away
+    options: { store_top: sensor.gone, store_bottom: sensor.store_bottom, power: sensor.power }
+    sizes: [1x1, 2x2]
+  - tile: scheme
+    name: Not set up
+    sizes: [1x1, 2x2, 3x2]
+
+states:
+  sensor.store_top: { state: "62.4", attributes: { unit_of_measurement: "°C" } }
+  sensor.store_bottom: { state: "41.0", attributes: { unit_of_measurement: "°C" } }
+  sensor.supply: { state: "68.2", attributes: { unit_of_measurement: "°C" } }
+  sensor.back: { state: "44.7", attributes: { unit_of_measurement: "°C" } }
+  sensor.power: { state: "11.8", attributes: { unit_of_measurement: "kW" } }
+  sensor.floor_supply: { state: "34.6", attributes: { unit_of_measurement: "°C" } }
+  sensor.floor_back: { state: "28.9", attributes: { unit_of_measurement: "°C" } }
+  sensor.radiators: { state: "55.3", attributes: { unit_of_measurement: "°C" } }
+  sensor.outside: { state: "-3.8", attributes: { unit_of_measurement: "°C" } }
+  sensor.cool_top: { state: "38.5", attributes: { unit_of_measurement: "°C" } }
+  sensor.cool_bottom: { state: "24.1", attributes: { unit_of_measurement: "°C" } }
+  sensor.cool_supply: { state: "26.0", attributes: { unit_of_measurement: "°C" } }
+  sensor.cool_back: { state: "24.8", attributes: { unit_of_measurement: "°C" } }
+  sensor.idle: { state: "0", attributes: { unit_of_measurement: "W" } }
+  sensor.frost: { state: "-12.5", attributes: { unit_of_measurement: "°C" } }
+  sensor.gone: { state: "unavailable", attributes: {} }

@@ -1,0 +1,33 @@
+# Heating scheme: the buffer tank and the pipes around it, each in the colour of its own temperature sensor.
+# Every name below is a key into translations/<language>.json, part "app" (docs/MANIFEST.md of the plugins repository).
+id: heating_flow
+version: 0.1.0
+api: "0.39"
+icon: water-boiler
+maintainer: erebus04
+license: MIT
+stage: beta
+topics: [energy, home]
+requires:
+  esphome: 2026.6.2
+boards: any
+flash_kb: 16
+
+tiles:
+  - id: scheme
+    name: tile_name
+    icon: water-boiler
+    sizes: { min: 1x1, max: 5x5, full: true }
+    # Up to sixteen labels and values of about 100 bytes each, and the tile's own members.
+    memory: 2200
+    example: tile_example
+    options:
+      - { id: store_top, kind: entity, domains: [sensor], attributes: [unit_of_measurement], device_class: [temperature], label: opt_store_top, hint: opt_store_top_hint }
+      - { id: store_bottom, kind: entity, domains: [sensor], attributes: [unit_of_measurement], device_class: [temperature], label: opt_store_bottom }
+      - { id: supply, kind: entity, domains: [sensor], attributes: [unit_of_measurement], device_class: [temperature], group: group_source, label: opt_supply, hint: opt_supply_hint }
+      - { id: back, kind: entity, domains: [sensor], attributes: [unit_of_measurement], device_class: [temperature], group: group_source, label: opt_back }
+      - { id: power, kind: entity, domains: [sensor], attributes: [unit_of_measurement], device_class: [power], group: group_source, label: opt_power, hint: opt_power_hint }
+      - { id: floor_supply, kind: entity, domains: [sensor], attributes: [unit_of_measurement], device_class: [temperature], group: group_house, label: opt_floor_supply }
+      - { id: floor_back, kind: entity, domains: [sensor], attributes: [unit_of_measurement], device_class: [temperature], group: group_house, label: opt_floor_back }
+      - { id: radiator_supply, kind: entity, domains: [sensor], attributes: [unit_of_measurement], device_class: [temperature], group: group_house, label: opt_radiator_supply }
+      - { id: outside, kind: entity, domains: [sensor], attributes: [unit_of_measurement], device_class: [temperature], group: group_house, label: opt_outside }

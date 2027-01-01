@@ -1,0 +1,35 @@
+{
+  "_meta": {"name": "Deutsch"},
+  "screen": {
+    "name": "Heizung",
+    "decimal": ",",
+    "choose": "Fühler wählen",
+    "top": "Puffer oben",
+    "bottom": "Unten",
+    "power": "Leistung",
+    "outside": "Außen",
+    "heat": "Wärme",
+    "floor": "Fußboden",
+    "radiators": "Heizkörper"
+  },
+  "app": {
+    "name": "Heizungsschema",
+    "summary": "Der Pufferspeicher und seine Leitungen, jede in der Farbe ihres eigenen Temperaturfühlers.",
+    "tile_name": "Heizungsschema",
+    "tile_example": "Puffer oben 62 °C",
+    "group_source": "Wärmequelle",
+    "group_house": "Haus",
+    "opt_store_top": "Puffer oben",
+    "opt_store_top_hint": "Die große Zahl auf der Kachel. Alle anderen Fühler sind freiwillig.",
+    "opt_store_bottom": "Puffer unten",
+    "opt_supply": "Vorlauf von der Wärmequelle",
+    "opt_supply_hint": "Leitungen und ihre Werte erscheinen ab einer Kachel von drei Feldern Breite.",
+    "opt_back": "Rücklauf zur Wärmequelle",
+    "opt_power": "Wärmeleistung",
+    "opt_power_hint": "Ein Leistungssensor in W oder kW, zum Beispiel von einem Wärmezähler.",
+    "opt_floor_supply": "Fußbodenheizung Vorlauf",
+    "opt_floor_back": "Fußbodenheizung Rücklauf",
+    "opt_radiator_supply": "Heizkörper Vorlauf",
+    "opt_outside": "Außentemperatur"
+  }
+}

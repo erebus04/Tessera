@@ -1,0 +1,35 @@
+{
+  "_meta": {"name": "English"},
+  "screen": {
+    "name": "Heating",
+    "decimal": ".",
+    "choose": "Choose the sensors",
+    "top": "Buffer top",
+    "bottom": "Bottom",
+    "power": "Output",
+    "outside": "Outside",
+    "heat": "Heat",
+    "floor": "Floor heating",
+    "radiators": "Radiators"
+  },
+  "app": {
+    "name": "Heating scheme",
+    "summary": "Your buffer tank and the pipes around it, each in the colour of its own temperature sensor.",
+    "tile_name": "Heating scheme",
+    "tile_example": "Buffer top 62 °C",
+    "group_source": "Heat source",
+    "group_house": "House",
+    "opt_store_top": "Buffer tank, top",
+    "opt_store_top_hint": "The large number on the tile. Every other sensor is optional.",
+    "opt_store_bottom": "Buffer tank, bottom",
+    "opt_supply": "Supply from the heat source",
+    "opt_supply_hint": "The pipes and their values show on a tile of three cells wide or more.",
+    "opt_back": "Return to the heat source",
+    "opt_power": "Heat output",
+    "opt_power_hint": "A power sensor in W or kW, of a heat meter for example.",
+    "opt_floor_supply": "Floor heating, supply",
+    "opt_floor_back": "Floor heating, return",
+    "opt_radiator_supply": "Radiators, supply",
+    "opt_outside": "Outside temperature"
+  }
+}
