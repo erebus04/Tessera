@@ -8,6 +8,8 @@
     "bottom": "Bottom",
     "power": "Output",
     "outside": "Outside",
+    "supply": "Supply",
+    "back": "Return",
     "heat": "Heat",
     "floor": "Floor heating",
     "radiators": "Radiators"

@@ -17,6 +17,11 @@ enum Source : uint8_t { TOP, BOTTOM, SUPPLY, BACK, FLOOR_SUPPLY, FLOOR_BACK, RAD
 constexpr const char *OPTION[SOURCES] = {"store_top", "store_bottom", "supply", "back", "floor_supply",
                                          "floor_back", "radiator_supply", "power", "outside"};
 
+// The rows of a block without the scheme, in the order somebody would ask for them.
+constexpr int ROWS = 7;
+constexpr Source ROW[ROWS] = {BOTTOM, POWER, SUPPLY, BACK, FLOOR_SUPPLY, RADIATORS, OUTSIDE};
+constexpr const char *ROW_WORD[ROWS] = {"bottom", "power", "supply", "back", "floor", "radiators", "outside"};
+
 struct Reading {
   bool chosen = false, valid = false;
   float value = NAN;
@@ -59,6 +64,8 @@ class HeatTile : public tessera::Tile {
     quiet_ = vast ? Font::BODY_LARGE : Font::BODY;
     fact_ = vast ? Font::VALUE : scheme_ || h_ < ui::mm(30) ? Font::TITLE : Font::HEADLINE;
     block_ = ui::cap_height(quiet_) + ui::mm(1) + ui::px(3) + ui::cap_height(fact_);
+    row_word_ = h_ >= ui::mm(48) ? Font::BODY_LARGE : Font::BODY;
+    row_value_ = h_ >= ui::mm(48) ? Font::TITLE : Font::BODY;
 
     drawing_.make(parent_);
     drawing_.place(0, 0, w_, h_);
@@ -71,8 +78,14 @@ class HeatTile : public tessera::Tile {
       top_ = ui::label(parent_, quiet_, theme::MUTED);
       ui::set_text(top_, text("top"));
     }
-    if (!flat_ || shape_ == Shape::WIDE) make(foot_, "bottom");
-    if (!flat_) make(second_, scheme_ ? "outside" : "power");
+    if (scheme_ || shape_ == Shape::WIDE) make(foot_, "bottom");
+    if (scheme_) make(second_, "outside");
+    // Without the scheme the words' column is a list: every sensor somebody chose, as many as stand whole.
+    for (int i = 0; !flat_ && !scheme_ && i < ROWS; ++i) {
+      row_[i].word = ui::label(parent_, row_word_, theme::MUTED);
+      ui::set_text(row_[i].word, text(ROW_WORD[i]));
+      row_[i].value = ui::value(parent_, row_value_);
+    }
     if (scheme_) {
       make(heat_, "heat");
       make(floor_, "floor");
@@ -208,9 +221,11 @@ class HeatTile : public tessera::Tile {
     const int label = ui::cap_height(quiet_) + ui::mm(2);
     bool facts = h_ - head - ui::mm(3) - block_ - ui::mm(4) - label >= ui::cap_height(Font::TITLE);
     const bool named = facts || h_ - head - ui::mm(3) - label >= ui::cap_height(Font::TITLE);
-    facts = facts && r_[TOP].chosen;
+    facts = facts && scheme_ && r_[TOP].chosen;
     const int foot = facts ? h_ - block_ - ui::mm(4) : h_, top = head + ui::mm(3);
-    const int high = hero(words_, foot - top - (named ? label : 0));
+    // Beside the scheme the number has the column to itself; over a list it takes two fifths of it.
+    const int most = foot - top - (named ? label : 0);
+    const int high = hero(words_, scheme_ ? most : std::clamp((h_ - top) * 2 / 5, ui::cap_height(Font::TITLE), std::max(ui::cap_height(Font::TITLE), most)));
     ui::put(hero_, 0, top);
     ui::put(wait_, 0, top, words_);
     ui::show(top_, named && high > 0);
@@ -228,7 +243,10 @@ class HeatTile : public tessera::Tile {
       if (two) put(second_, other, foot_.there ? words_ / 2 : 0, h_ - block_, half);
       else hide(second_);
     }
-    if (!scheme_) return drawing_.tank(w_ - tank_, 0, tank_, h_);
+    if (!scheme_) {
+      drawing_.tank(w_ - tank_, 0, tank_, h_);
+      return rows(top + high + (named && high > 0 ? label : 0) + ui::mm(4));
+    }
 
     // The scheme: the source at the left, the tank, the house at the right. The supply runs above, the return below.
     const int from = words_ + gap_, room = w_ - from;
@@ -271,14 +289,36 @@ class HeatTile : public tessera::Tile {
     }
   }
 
+  // The list under the number: a word at the left, its value on the column's right edge. The last row stands on the
+  // foot, and the rows that are there share the height up to 12 mm each.
+  void rows(int from) {
+    const int cap = ui::cap_height(row_value_), least = std::max(ui::mm(7), cap + ui::mm(2)), room = h_ - from - cap;
+    int chosen = 0;
+    for (const Source s : ROW) chosen += r_[s].chosen;
+    const int n = r_[TOP].chosen && room >= 0 ? std::min(room / least + 1, chosen) : 0;
+    const int pitch = n > 1 ? std::min(room / (n - 1), ui::mm(12)) : 0;
+    for (int i = 0, shown = 0; i < ROWS; ++i) {
+      const bool there = r_[ROW[i]].chosen && shown < n;
+      ui::show(row_[i].word, there);
+      if (!there) {
+        ui::show(row_[i].value, false);
+        continue;
+      }
+      const int y = h_ - cap - (n - 1 - shown++) * pitch, across = wide(ROW[i], row_value_);
+      set(row_[i].value, ROW[i]);
+      ui::put(row_[i].value, words_ - across, y);
+      ui::put(row_[i].word, 0, y + cap - ui::cap_height(row_word_), words_ - across - ui::mm(2));
+    }
+  }
+
   const tessera::Plugin *plugin_;
   lv_obj_t *parent_{}, *name_{}, *hero_{}, *wait_{}, *top_{}, *supply_{}, *back_{}, *floor_back_{};
-  Fact foot_, second_, heat_, floor_, radiators_;
+  Fact foot_, second_, heat_, floor_, radiators_, row_[ROWS];
   Reading r_[SOURCES];
   int w_ = 0, h_ = 0, air_ = 0, gap_ = 0, words_ = 0, tank_ = 0, block_ = 0;  // block_: how high a fact is
   bool flat_ = false, scheme_ = false;
   Shape shape_ = Shape::CELL;
-  Font title_ = Font::TITLE, quiet_ = Font::BODY, fact_ = Font::TITLE;
+  Font title_ = Font::TITLE, quiet_ = Font::BODY, fact_ = Font::TITLE, row_word_ = Font::BODY, row_value_ = Font::BODY;
   Scheme drawing_;
 };
 

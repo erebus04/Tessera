@@ -1,7 +1,7 @@
 # Heating scheme: the buffer tank and the pipes around it, each in the colour of its own temperature sensor.
 # Every name below is a key into translations/<language>.json, part "app" (docs/MANIFEST.md of the plugins repository).
 id: heating_flow
-version: 0.1.0
+version: 0.1.1
 api: "0.39"
 icon: water-boiler
 maintainer: erebus04
@@ -19,7 +19,7 @@ tiles:
     icon: water-boiler
     sizes: { min: 1x1, max: 5x5, full: true }
     # Up to sixteen labels and values of about 100 bytes each, and the tile's own members.
-    memory: 2200
+    memory: 2800
     example: tile_example
     options:
       - { id: store_top, kind: entity, domains: [sensor], attributes: [unit_of_measurement], device_class: [temperature], label: opt_store_top, hint: opt_store_top_hint }
