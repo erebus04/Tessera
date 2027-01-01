@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.3 - 2027-01-01
+- The tank's jacket stands out more, and the tap water's two pipes are drawn through to the coil inside the tank.
+
 ## 0.1.2 - 2027-01-01
 - The tank is drawn cut open: its jacket, the heating's coil along the wall and the corrugated coil for the tap water in the middle, cold at its foot and warm where it leaves.
 - Supply and return carry their word over the temperature.

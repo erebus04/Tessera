@@ -70,7 +70,7 @@ class Scheme : public Drawing {
         pen.rect(at, ry_ - thick_ / 2, right, thick_, LV_RADIUS_CIRCLE, warmth(t_[5]));
       }
     }
-    if (shell) pen.rect(tx_, ty_, tw_, th_, tw_ * 40 / 100, ui::color(theme::TRACK));
+    if (shell) pen.rect(tx_, ty_, tw_, th_, tw_ * 40 / 100, lv_color_mix(ui::color(theme::INK), ui::color(theme::TRACK), 100));
     // The water: one of its sensors alone colours all of it.
     const int ix = tx_ + shell, iy = ty_ + shell, iw = tw_ - 2 * shell, ih = th_ - 2 * shell;
     const float top = std::isfinite(t_[0]) ? t_[0] : t_[1], foot = std::isfinite(t_[1]) ? t_[1] : t_[0];
@@ -110,9 +110,12 @@ class Scheme : public Drawing {
     const float step = (z1 - z0) / folds;
     const int width = std::max(ui::px(3), int(lroundf(pipe * 1.15f)));
     const lv_color_t cold = lv_color_mix(ink, ui::pigment(Hue::BLUE), 115);
-    if (stub_ > 0) {
-      stroke(pen, cx - across, z1, tx_ + tw_ + stub_, z1, width, ui::pigment(Hue::BLUE), LV_OPA_COVER);
-      stroke(pen, cx + across, z0, tx_ + tw_ + stub_, z0, width, warmth(top), LV_OPA_COVER);
+    if (stub_ > 0) {  // in the tank the coil's own pipe, outside it the water's colour
+      const float wall = ix + iw, end = tx_ + tw_ + stub_;
+      stroke(pen, cx - across, z1, wall, z1, width, cold, LV_OPA_COVER);
+      stroke(pen, cx + across, z0, wall, z0, width, ink, LV_OPA_COVER);
+      stroke(pen, wall, z1, end, z1, width, ui::pigment(Hue::BLUE), LV_OPA_COVER);
+      stroke(pen, wall, z0, end, z0, width, warmth(top), LV_OPA_COVER);
     }
     for (int i = 0; i < folds; ++i) {
       const float from = i % 2 ? cx + across : cx - across, to = i % 2 ? cx - across : cx + across;
