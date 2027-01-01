@@ -1,7 +1,7 @@
 # Heating scheme: the buffer tank and the pipes around it, each in the colour of its own temperature sensor.
 # Every name below is a key into translations/<language>.json, part "app" (docs/MANIFEST.md of the plugins repository).
 id: heating_flow
-version: 0.1.1
+version: 0.1.2
 api: "0.39"
 icon: water-boiler
 maintainer: erebus04

@@ -6,7 +6,7 @@
 // temperature becomes a colour on one scale (scheme.h). Nothing moves: the tile is painted again when a sensor changes.
 //
 // Each size is its own design: a cell has the name, the top temperature and the tank; a block adds the tank's foot and
-// the heat coming in; a wide block or a page draws the whole scheme.
+// the heat coming in; a wide block or a page draws the whole scheme, the tank cut open with its two coils.
 #include "heating_flow.h"
 #include "scheme.h"
 
@@ -62,7 +62,7 @@ class HeatTile : public tessera::Tile {
     const bool vast = scheme_ && w_ >= ui::mm(150) && h_ >= ui::mm(70);
     title_ = flat_ ? Font::BODY : vast ? Font::HEADLINE : Font::TITLE;
     quiet_ = vast ? Font::BODY_LARGE : Font::BODY;
-    fact_ = vast ? Font::VALUE : scheme_ || h_ < ui::mm(30) ? Font::TITLE : Font::HEADLINE;
+    fact_ = vast ? Font::VALUE : h_ < (scheme_ ? ui::mm(45) : ui::mm(30)) ? Font::TITLE : Font::HEADLINE;
     block_ = ui::cap_height(quiet_) + ui::mm(1) + ui::px(3) + ui::cap_height(fact_);
     row_word_ = h_ >= ui::mm(48) ? Font::BODY_LARGE : Font::BODY;
     row_value_ = h_ >= ui::mm(48) ? Font::TITLE : Font::BODY;
@@ -90,9 +90,9 @@ class HeatTile : public tessera::Tile {
       make(heat_, "heat");
       make(floor_, "floor");
       make(radiators_, "radiators");
-      supply_ = ui::value(parent_, fact_);
-      back_ = ui::value(parent_, fact_);
-      floor_back_ = ui::value(parent_, fact_);
+      make(supply_, "supply");
+      make(back_, "back");
+      make(floor_back_, "back");
     }
   }
 
@@ -248,25 +248,27 @@ class HeatTile : public tessera::Tile {
       return rows(top + high + (named && high > 0 ? label : 0) + ui::mm(4));
     }
 
-    // The scheme: the source at the left, the tank, the house at the right. The supply runs above, the return below.
-    const int from = words_ + gap_, room = w_ - from;
-    const int tank = std::clamp(h_ * 38 / 100, ui::mm(12), std::max(ui::mm(12), room * 18 / 100));
-    const int x = from + room * 46 / 100 - tank / 2, thick = std::clamp(tank / 7, ui::px(6), ui::mm(3));
-    const int cap = ui::cap_height(fact_), off = thick / 2 + ui::mm(2);
-    const int supply = std::max(h_ * 24 / 100, cap + off), back = h_ - supply;
+    // The scheme: the source at the left, the tank cut open, the house at the right. The supply runs above, the return
+    // below, and each pipe carries its word and its temperature on its outer side. Without a sensor of the house the
+    // tank stands at the right, and the tap water's two pipes leave it there.
+    const bool house = r_[FLOOR_SUPPLY].chosen || r_[FLOOR_BACK].chosen || r_[RADIATORS].chosen;
+    const int from = words_ + gap_, room = w_ - from, stub = house ? 0 : ui::mm(5);
+    const int tank = std::clamp(h_ * 44 / 100, ui::mm(14), std::max(ui::mm(14), room * 40 / 100));
+    const int x = house ? from + (room - tank) / 2 : w_ - tank - stub - ui::mm(1);
+    const int thick = std::clamp(tank / 11, ui::px(5), ui::mm(3)), off = thick / 2 + ui::mm(2);
+    const int supply = std::max(h_ * 24 / 100, block_ + off), back = h_ - supply;
+    const int left = x - from - ui::mm(3);
     drawing_.tank(x, 0, tank, h_);
-    drawing_.pipes(from, w_, supply, back, thick);
-    set(supply_, SUPPLY);
-    set(back_, BACK);
-    set(floor_back_, FLOOR_BACK);
-    ui::put(supply_, from, supply - off - cap);
-    ui::put(back_, from, back + off);
+    drawing_.pipes(from, house ? w_ : 0, supply, back, thick);
+    drawing_.water(stub);
+    put(supply_, SUPPLY, from, supply - off - block_, left);
+    put(back_, BACK, from, back + off, left);
     const int between = back - supply - 2 * off, middle = (supply + back) / 2;
-    if (between >= block_) put(heat_, POWER, from, middle - block_ / 2, x - from - ui::mm(3));
+    if (between >= block_) put(heat_, POWER, from, middle - block_ / 2, left);
     else hide(heat_);
     // The house: the floor heating and the radiators between its pipes, one under the other or side by side.
     const int right = x + tank + ui::mm(4), rest = w_ - right;
-    ui::put(floor_back_, right, back + off);
+    put(floor_back_, FLOOR_BACK, right, back + off, rest);
     const bool both = r_[FLOOR_SUPPLY].chosen && r_[RADIATORS].chosen;
     if (between < block_) {
       hide(floor_);
@@ -312,8 +314,8 @@ class HeatTile : public tessera::Tile {
   }
 
   const tessera::Plugin *plugin_;
-  lv_obj_t *parent_{}, *name_{}, *hero_{}, *wait_{}, *top_{}, *supply_{}, *back_{}, *floor_back_{};
-  Fact foot_, second_, heat_, floor_, radiators_, row_[ROWS];
+  lv_obj_t *parent_{}, *name_{}, *hero_{}, *wait_{}, *top_{};
+  Fact foot_, second_, heat_, supply_, back_, floor_back_, floor_, radiators_, row_[ROWS];
   Reading r_[SOURCES];
   int w_ = 0, h_ = 0, air_ = 0, gap_ = 0, words_ = 0, tank_ = 0, block_ = 0;  // block_: how high a fact is
   bool flat_ = false, scheme_ = false;

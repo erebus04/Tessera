@@ -7,7 +7,8 @@ to the colour of its bottom one, so you see at a glance how much of it is still 
 - **A cell**: the temperature at the top of the tank, and the tank.
 - **A block**: also its bottom temperature and the heat output.
 - **Three cells wide or more, or the whole page**: the whole scheme. The supply and return of the heat source at the
-  left, the tank, and the floor heating and radiators at the right.
+  left, the tank cut open with the heating's coil and the corrugated coil for the tap water, and the floor heating and
+  radiators at the right.
 
 Nothing leaves your home: the tile reads sensors of Home Assistant and nothing else.
 
