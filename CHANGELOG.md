@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 - 2027-01-02
+- The tank's two temperatures stand in the tank itself, in its head and its foot; the column of words at the left is gone and the drawing has the whole tile.
+- On a block the pipes are short and the house is a list at the right: floor heating, radiators, return and outside.
+- On a tile as wide as the page the house is drawn: the supply and return headers, a circuit for the radiators and one for the floor heating, and the tap water with its circulation.
+- New options for three pumps (radiators, floor heating, circulation): each is green while it runs.
+
 ## 0.1.4 - 2027-01-02
 - A picture for the Plugins page.
 

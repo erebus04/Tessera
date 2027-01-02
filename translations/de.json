@@ -1,5 +1,7 @@
 {
-  "_meta": {"name": "Deutsch"},
+  "_meta": {
+    "name": "Deutsch"
+  },
   "screen": {
     "name": "Heizung",
     "decimal": ",",
@@ -12,7 +14,14 @@
     "back": "Rücklauf",
     "heat": "Wärme",
     "floor": "Fußboden",
-    "radiators": "Heizkörper"
+    "radiators": "Heizkörper",
+    "warm_water": "Warmwasser",
+    "cold_water": "Kaltwasser",
+    "circulation": "Zirkulation",
+    "pump_on": "Pumpe an",
+    "pump_off": "Pumpe aus",
+    "on": "an",
+    "off": "aus"
   },
   "app": {
     "name": "Heizungsschema",
@@ -32,6 +41,11 @@
     "opt_floor_supply": "Fußbodenheizung Vorlauf",
     "opt_floor_back": "Fußbodenheizung Rücklauf",
     "opt_radiator_supply": "Heizkörper Vorlauf",
-    "opt_outside": "Außentemperatur"
+    "opt_outside": "Außentemperatur",
+    "group_pumps": "Pumpen",
+    "opt_pump_radiators": "Pumpe Heizkörper",
+    "opt_pump_floor": "Pumpe Fußbodenheizung",
+    "opt_pump_circulation": "Zirkulationspumpe",
+    "opt_pump_hint": "Auf einer Kachel über die ganze Seitenbreite: grün, solange sie läuft."
   }
 }

@@ -1,7 +1,7 @@
 # Heating scheme: the buffer tank and the pipes around it, each in the colour of its own temperature sensor.
 # Every name below is a key into translations/<language>.json, part "app" (docs/MANIFEST.md of the plugins repository).
 id: heating_flow
-version: 0.1.4
+version: 0.2.0
 api: "0.39"
 icon: water-boiler
 maintainer: erebus04
@@ -18,8 +18,8 @@ tiles:
     name: tile_name
     icon: water-boiler
     sizes: { min: 1x1, max: 5x5, full: true }
-    # Up to sixteen labels and values of about 100 bytes each, and the tile's own members.
-    memory: 2800
+    # Up to thirty labels and values of about 100 bytes each, and the tile's own members.
+    memory: 4400
     example: tile_example
     options:
       - { id: store_top, kind: entity, domains: [sensor], attributes: [unit_of_measurement], device_class: [temperature], label: opt_store_top, hint: opt_store_top_hint }
@@ -31,3 +31,6 @@ tiles:
       - { id: floor_back, kind: entity, domains: [sensor], attributes: [unit_of_measurement], device_class: [temperature], group: group_house, label: opt_floor_back }
       - { id: radiator_supply, kind: entity, domains: [sensor], attributes: [unit_of_measurement], device_class: [temperature], group: group_house, label: opt_radiator_supply }
       - { id: outside, kind: entity, domains: [sensor], attributes: [unit_of_measurement], device_class: [temperature], group: group_house, label: opt_outside }
+      - { id: pump_radiators, kind: entity, domains: [binary_sensor, switch, input_boolean], group: group_pumps, label: opt_pump_radiators, hint: opt_pump_hint }
+      - { id: pump_floor, kind: entity, domains: [binary_sensor, switch, input_boolean], group: group_pumps, label: opt_pump_floor }
+      - { id: pump_circulation, kind: entity, domains: [binary_sensor, switch, input_boolean], group: group_pumps, label: opt_pump_circulation }

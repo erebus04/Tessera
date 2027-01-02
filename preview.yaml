@@ -3,8 +3,8 @@
 tiles:
   - tile: scheme
     name: Heating
-    options: &all { store_top: sensor.store_top, store_bottom: sensor.store_bottom, supply: sensor.supply, back: sensor.back, power: sensor.power, floor_supply: sensor.floor_supply, floor_back: sensor.floor_back, radiator_supply: sensor.radiators, outside: sensor.outside }
-    sizes: [1x1, 2x1, 1x2, 2x2, 3x2, 4x3, full]
+    options: &all { store_top: sensor.store_top, store_bottom: sensor.store_bottom, supply: sensor.supply, back: sensor.back, power: sensor.power, floor_supply: sensor.floor_supply, floor_back: sensor.floor_back, radiator_supply: sensor.radiators, outside: sensor.outside, pump_radiators: switch.pump_radiators, pump_floor: binary_sensor.pump_floor, pump_circulation: binary_sensor.pump_circulation }
+    sizes: [1x1, 2x1, 1x2, 2x2, 3x2, 3x3, 5x3, full]
   - tile: scheme
     name: Nearly empty
     options: { store_top: sensor.cool_top, store_bottom: sensor.cool_bottom, supply: sensor.cool_supply, back: sensor.cool_back, power: sensor.idle, floor_supply: sensor.floor_supply, floor_back: sensor.floor_back, outside: sensor.frost }
@@ -38,3 +38,6 @@ states:
   sensor.idle: { state: "0", attributes: { unit_of_measurement: "W" } }
   sensor.frost: { state: "-12.5", attributes: { unit_of_measurement: "°C" } }
   sensor.gone: { state: "unavailable", attributes: {} }
+  switch.pump_radiators: { state: "off", attributes: {} }
+  binary_sensor.pump_floor: { state: "on", attributes: {} }
+  binary_sensor.pump_circulation: { state: "off", attributes: {} }

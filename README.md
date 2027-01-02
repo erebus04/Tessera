@@ -6,9 +6,11 @@ to the colour of its bottom one, so you see at a glance how much of it is still 
 
 - **A cell**: the temperature at the top of the tank, and the tank.
 - **A block**: also its bottom temperature and the heat output.
-- **Three cells wide or more, or the whole page**: the whole scheme. The supply and return of the heat source at the
-  left, the tank cut open with the heating's coil and the corrugated coil for the tap water, and the floor heating and
-  radiators at the right.
+- **Three cells wide or more**: the scheme. The tank cut open, with the heating's coil, the corrugated coil for the tap
+  water and its two temperatures written in it; the supply and return of the heat source at the left; the floor heating,
+  radiators, return and outside temperature as a list at the right.
+- **As wide as the page**: the house is drawn too. The supply and return headers, a circuit for the radiators and one for
+  the floor heating with their pumps, and the tap water with the pump that circulates it. A pump is green while it runs.
 
 Nothing leaves your home: the tile reads sensors of Home Assistant and nothing else.
 
@@ -24,10 +26,11 @@ Nothing leaves your home: the tile reads sensors of Home Assistant and nothing e
 
 | Option | What it shows |
 |---|---|
-| Buffer tank, top | The large number, and the colour of the tank's top |
+| Buffer tank, top | The colour of the tank's top, and its value: large on a small tile, in the tank's head on the scheme |
 | Buffer tank, bottom | The colour of the tank's foot, and its value |
 | Supply from and return to the heat source | The two pipes at the left |
 | Heat output | Power in W or kW, between those pipes |
 | Floor heating, supply and return | At the right; the return colours the lower pipe |
 | Radiators, supply | At the right |
-| Outside temperature | At the foot of the words, on a tile with the whole scheme |
+| Outside temperature | In the list at the right, or at the top right of a tile as wide as the page |
+| Pumps: radiators, floor heating, circulation | On a tile as wide as the page: the pump in its circuit, green while it runs |

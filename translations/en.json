@@ -1,5 +1,7 @@
 {
-  "_meta": {"name": "English"},
+  "_meta": {
+    "name": "English"
+  },
   "screen": {
     "name": "Heating",
     "decimal": ".",
@@ -12,7 +14,14 @@
     "back": "Return",
     "heat": "Heat",
     "floor": "Floor heating",
-    "radiators": "Radiators"
+    "radiators": "Radiators",
+    "warm_water": "Hot water",
+    "cold_water": "Cold water",
+    "circulation": "Circulation",
+    "pump_on": "Pump on",
+    "pump_off": "Pump off",
+    "on": "on",
+    "off": "off"
   },
   "app": {
     "name": "Heating scheme",
@@ -32,6 +41,11 @@
     "opt_floor_supply": "Floor heating, supply",
     "opt_floor_back": "Floor heating, return",
     "opt_radiator_supply": "Radiators, supply",
-    "opt_outside": "Outside temperature"
+    "opt_outside": "Outside temperature",
+    "group_pumps": "Pumps",
+    "opt_pump_radiators": "Radiator pump",
+    "opt_pump_floor": "Floor heating pump",
+    "opt_pump_circulation": "Circulation pump",
+    "opt_pump_hint": "Shown on a tile as wide as the page: green while it runs."
   }
 }
