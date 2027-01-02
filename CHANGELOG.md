@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.4 - 2027-01-02
+- A picture for the Plugins page.
+
 ## 0.1.3 - 2027-01-01
 - The tank's jacket stands out more, and the tap water's two pipes are drawn through to the coil inside the tank.
 
